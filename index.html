@@ -1,444 +1,271 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>RYZENTRONZ | Pharm D Clinical Portal</title>
+    <title>RYZENTRONZ | Pharm D Clinical Portal</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #071526;
-    color: white;
-    min-height: 100vh;
-}
-
-/* PERMANENT BACKGROUND */
-.background {
-    position: fixed;
-    inset: 0;
-    background:
-    linear-gradient(rgba(3,15,30,.83),rgba(3,20,38,.90)),
-    url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -1;
-}
-
-/* HEADER */
-header {
-    padding: 22px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(4,17,33,.94);
-    border-bottom: 1px solid #244968;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    color: #ffffff;
-}
-
-.logo span {
-    color: #42c9ff;
-}
-
-/* NAVIGATION */
-nav {
-    display: flex;
-    gap: 10px;
-}
-
-nav button {
-    padding: 11px 17px;
-    background: transparent;
-    color: white;
-    border: 1px solid #3b7197;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-nav button:hover {
-    background: #087cb5;
-}
-
-/* PERMANENT NEWS TICKER DESIGN */
-.ticker {
-    background: #0879ad;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.ticker-label {
-    background: #e13b48;
-    padding: 13px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    z-index: 2;
-}
-
-.ticker-track {
-    flex: 1;
-    overflow: hidden;
-}
-
-.ticker-content {
-    display: inline-block;
-    padding-left: 100%;
-    font-size: 14px;
-    font-weight: bold;
-    animation: scroll 25s linear infinite;
-}
-
-@keyframes scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-100%); }
-}
-
-/* MAIN CONTENT */
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 55px 22px;
-}
-
-.welcome {
-    text-align: center;
-    padding: 40px 10px;
-}
-
-.welcome h1 {
-    font-size: clamp(30px, 6vw, 52px);
-    margin-bottom: 18px;
-}
-
-.welcome h1 span {
-    color: #42c9ff;
-}
-
-.welcome p {
-    color: #c2d7e8;
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.section-title {
-    margin: 35px 0 20px;
-    font-size: 23px;
-    border-left: 4px solid #42c9ff;
-    padding-left: 13px;
-}
-
-/* DASHBOARD */
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 22px;
-}
-
-.card {
-    background: rgba(15,42,67,.91);
-    border: 1px solid #315a79;
-    padding: 30px 20px;
-    border-radius: 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-    border-color: #42c9ff;
-    background: rgba(18,66,99,.97);
-}
-
-.symbol {
-    font-size: 42px;
-    margin-bottom: 18px;
-}
-
-.card h3 {
-    color: #61d1ff;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #c0d0dd;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* PAGE NAVIGATION */
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.back {
-    margin: 20px 0;
-    padding: 10px 20px;
-    border: 1px solid #42c9ff;
-    border-radius: 6px;
-    background: transparent;
-    color: white;
-    cursor: pointer;
-}
-
-/* FOOTER */
-footer {
-    margin-top: 60px;
-    padding: 35px 15px;
-    background: rgba(3,14,27,.96);
-    text-align: center;
-    border-top: 1px solid #244968;
-    color: #c0d0dd;
-    line-height: 2;
-}
-
-footer strong {
-    color: #42c9ff;
-    letter-spacing: 3px;
-    font-size: 18px;
-}
-
-footer .developer {
-    color: white;
-    font-size: 13px;
-}
-
-/* MOBILE RESPONSIVE */
-@media(max-width:600px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        width: 100%;
-        justify-content: center;
-    }
-
-    nav button {
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .ticker-content {
-        font-size: 12px;
-    }
-}
-</style>
+    <!-- PERMANENT CSS CONNECTION -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="background"></div>
+    <!-- BACKGROUND -->
+    <div class="background"></div>
 
-<header>
+    <!-- HEADER -->
+    <header>
 
-    <div class="logo">
-        RYZENTRONZ
-    </div>
-
-    <nav>
-        <button onclick="showPage('home')">HOME</button>
-        <button onclick="showPage('dashboard')">DASHBOARD</button>
-        <button onclick="showPage('about')">ABOUT</button>
-    </nav>
-
-</header>
-
-<!-- DAILY NEWS TICKER -->
-<div class="ticker">
-
-    <div class="ticker-label">UPDATES</div>
-
-    <div class="ticker-track">
-
-        <!-- DAILY NEWS: EDIT ONLY THE TEXT BELOW -->
-
-        <div class="ticker-content">
-            WELCOME TO RYZENTRONZ PHARM D PORTAL ★
-            CLINICAL KNOWLEDGE ★ DRUG INFORMATION ★
-            PAEDIATRICS ★ PHARMACY EDUCATION
+        <div class="logo">
+            RYZENTRONZ
         </div>
 
-        <!-- END DAILY NEWS -->
+        <nav>
+            <button onclick="showPage('home')">HOME</button>
+            <button onclick="showPage('dashboard')">DASHBOARD</button>
+            <button onclick="showPage('about')">ABOUT</button>
+        </nav>
+
+    </header>
+
+
+    <!-- DAILY RUNNING NEWS -->
+    <div class="ticker">
+
+        <div class="ticker-label">
+            UPDATES
+        </div>
+
+        <div class="ticker-track">
+
+            <!-- DAILY EDITING AREA: CHANGE ONLY THE TEXT -->
+
+            <div class="ticker-content">
+                WELCOME TO RYZENTRONZ PHARM D PORTAL ★
+                CLINICAL KNOWLEDGE ★ DRUG INFORMATION ★
+                PAEDIATRICS ★ PHARMACY EDUCATION
+            </div>
+
+            <!-- END DAILY EDITING AREA -->
+
+        </div>
 
     </div>
 
-</div>
 
-<main>
+    <!-- MAIN CONTENT -->
+    <main>
 
-<!-- HOME PAGE -->
-<section id="home" class="page active">
 
-    <div class="welcome">
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
 
-        <h1>WELCOME TO <span>PHARM D</span></h1>
+            <div class="welcome">
+
+                <h1>
+                    WELCOME TO <span>PHARM D</span>
+                </h1>
+
+                <p>
+                    Your Clinical Knowledge and Drug Information Portal.
+                    <br>
+                    Explore pharmaceutical knowledge through one
+                    integrated learning platform.
+                </p>
+
+            </div>
+
+
+            <h2 class="section-title">
+                LATEST INFORMATION
+            </h2>
+
+
+            <div class="card">
+
+                <div class="symbol">🩺</div>
+
+                <h3>Clinical Knowledge Hub</h3>
+
+                <p>
+                    Your learning journey starts here.
+                    New clinical topics and educational resources
+                    will be added soon.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <h2 class="section-title">
+                MAIN DASHBOARD
+            </h2>
+
+
+            <div class="dashboard">
+
+
+                <!-- DRUG DETAILS -->
+                <div class="card"
+                     onclick="showPage('drugs')">
+
+                    <div class="symbol">💊</div>
+
+                    <h3>DRUGS DETAILS</h3>
+
+                    <p>
+                        Drug information and pharmaceutical resources.
+                    </p>
+
+                </div>
+
+
+                <!-- PAEDIATRICS -->
+                <div class="card"
+                     onclick="showPage('paediatrics')">
+
+                    <div class="symbol">👶</div>
+
+                    <h3>PAEDIATRICS</h3>
+
+                    <p>
+                        Paediatric clinical learning and resources.
+                    </p>
+
+                </div>
+
+
+                <!-- EXTRA TOPICS -->
+                <div class="card"
+                     onclick="showPage('extra')">
+
+                    <div class="symbol">📚</div>
+
+                    <h3>EXTRA TOPICS</h3>
+
+                    <p>
+                        Additional educational topics coming soon.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DRUG DETAILS PAGE -->
+        <section id="drugs" class="page">
+
+            <h2 class="section-title">
+                DRUG DETAILS
+            </h2>
+
+            <p>
+                Drug information section will be developed here.
+            </p>
+
+            <button class="back"
+                    onclick="showPage('dashboard')">
+                ← Back to Dashboard
+            </button>
+
+        </section>
+
+
+
+        <!-- PAEDIATRICS PAGE -->
+        <section id="paediatrics" class="page">
+
+            <h2 class="section-title">
+                PAEDIATRICS
+            </h2>
+
+            <p>
+                Paediatric topics will be added here later.
+            </p>
+
+            <button class="back"
+                    onclick="showPage('dashboard')">
+                ← Back to Dashboard
+            </button>
+
+        </section>
+
+
+
+        <!-- EXTRA TOPICS PAGE -->
+        <section id="extra" class="page">
+
+            <h2 class="section-title">
+                EXTRA TOPICS
+            </h2>
+
+            <p>
+                Additional learning resources will be added here.
+            </p>
+
+            <button class="back"
+                    onclick="showPage('dashboard')">
+                ← Back to Dashboard
+            </button>
+
+        </section>
+
+
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page">
+
+            <h2 class="section-title">
+                ABOUT
+            </h2>
+
+            <p>
+                A digital clinical knowledge and pharmaceutical
+                learning platform developed for educational purposes.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <strong>RYZENTRONZ</strong>
 
         <p>
-            Your Clinical Knowledge and Drug Information Portal.
-            <br>
-            Explore pharmaceutical knowledge through one
-            integrated learning platform.
+            Pharm D Clinical Software
         </p>
 
-    </div>
-
-    <h2 class="section-title">Latest Information</h2>
-
-    <div class="card">
-
-        <div class="symbol">🩺</div>
-
-        <h3>Clinical Knowledge Hub</h3>
+        <p class="developer">
+            Designed & Developed by 7HILLS
+        </p>
 
         <p>
-            Your learning journey starts here.
-            New clinical topics and educational resources
-            will be added soon.
+            © 2026 | All Rights Reserved
         </p>
 
-    </div>
+    </footer>
 
-</section>
 
-<!-- DASHBOARD PAGE -->
-<section id="dashboard" class="page">
-
-    <h2 class="section-title">MAIN DASHBOARD</h2>
-
-    <div class="dashboard">
-
-        <div class="card" onclick="showPage('drugs')">
-            <div class="symbol">💊</div>
-            <h3>Drugs Details</h3>
-            <p>Drug information and pharmaceutical resources.</p>
-        </div>
-
-        <div class="card" onclick="showPage('paediatrics')">
-            <div class="symbol">👶</div>
-            <h3>Paediatrics</h3>
-            <p>Paediatric clinical learning and resources.</p>
-        </div>
-
-        <div class="card" onclick="showPage('extra')">
-            <div class="symbol">📚</div>
-            <h3>Extra Topics</h3>
-            <p>Additional educational topics coming soon.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- DRUG DETAILS -->
-<section id="drugs" class="page">
-
-    <h2 class="section-title">DRUG DETAILS</h2>
-
-    <p>Drug information section will be developed here.</p>
-
-    <button class="back" onclick="showPage('dashboard')">
-        ← Back to Dashboard
-    </button>
-
-</section>
-
-<!-- PAEDIATRICS -->
-<section id="paediatrics" class="page">
-
-    <h2 class="section-title">PAEDIATRICS</h2>
-
-    <p>Paediatric topics will be added here later.</p>
-
-    <button class="back" onclick="showPage('dashboard')">
-        ← Back to Dashboard
-    </button>
-
-</section>
-
-<!-- EXTRA TOPICS -->
-<section id="extra" class="page">
-
-    <h2 class="section-title">EXTRA TOPICS</h2>
-
-    <p>Additional learning resources will be added here.</p>
-
-    <button class="back" onclick="showPage('dashboard')">
-        ← Back to Dashboard
-    </button>
-
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="page">
-
-    <h2 class="section-title">ABOUT</h2>
-
-    <p>
-        A digital clinical knowledge and pharmaceutical
-        learning platform developed for educational purposes.
-    </p>
-
-</section>
-
-</main>
-
-<!-- DEVELOPER BRANDING ONLY AT BOTTOM -->
-<footer>
-
-    <strong>RYZENTRONZ</strong>
-
-    <p>Pharm D Clinical Software</p>
-
-    <p class="developer">
-        Designed & Developed by 7HILLS
-    </p>
-
-    <p>© 2026 | All Rights Reserved</p>
-
-</footer>
-
-<script>
-
-function showPage(pageId) {
-
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
-
-    document.getElementById(pageId).classList.add('active');
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-
-}
-
-</script>
+    <!-- PERMANENT JAVASCRIPT CONNECTION -->
+    <script src="script.js"></script>
 
 </body>
 </html>
